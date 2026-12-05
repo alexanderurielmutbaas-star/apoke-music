@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundWave - Plataforma Musical</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-black: #000000;
+            --bg-dark: #121212;
+            --bg-card: #181818;
+            --bg-card-hover: #282828;
+            --primary-green: #1DB954;
+            --primary-green-hover: #1ed760;
+            --text-main: #FFFFFF;
+            --text-muted: #B3B3B3;
+            --danger: #e91429;
+            --ai-badge: #8a2be2;
+            --diamond-color: #00e5ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Pantalla de Registro / Inicio */
+        .auth-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at top, #1f1f1f 0%, #000000 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .auth-box {
+            background-color: var(--bg-dark);
+            padding: 36px 40px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+            text-align: center;
+        }
+
+        .auth-box .logo {
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .auth-box h2 {
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 14px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 6px;
+            border: 1px solid #333;
+            background-color: #222;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary-green);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-green);
+            color: black;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-green-hover);
+            transform: scale(1.02);
+        }
+
+        /* Layout Principal de la App */
+        .app-container {
+            display: none;
+            grid-template-areas: 
+                "sidebar main"
+                "player player";
+            grid-template-columns: 240px 1fr;
+            grid-template-rows: 1fr 90px;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            grid-area: sidebar;
+            background-color: var(--bg-black);
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+            padding-left: 8px;
+        }
+
+        .logo i {
+            color: var(--primary-green);
+            font-size: 32px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav-links li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+
+        .nav-links li:hover, .nav-links li.active {
+            color: var(--text-main);
+            background-color: var(--bg-dark);
+        }
+
+        .user-profile-box {
+            margin-top: auto;
+            background: var(--bg-dark);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .avatar-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            position: relative;
+        }
+
+        .diamond-badge {
+            display: none;
+            color: var(--diamond-color);
+            text-shadow: 0 0 8px rgba(0, 229, 255, 0.8);
+            font-size: 16px;
+            margin-left: 4px;
+        }
+
+        .user-profile-box span.age-tag {
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        .main-content {
+            grid-area: main;
+            background: linear-gradient(180deg, #222222 0%, var(--bg-dark) 35%);
+            border-radius: 8px;
+            margin: 8px 8px 0 0;
+            padding: 24px 32px;
+            overflow-y: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Barra de Búsqueda */
+        .search-bar-container {
+            display: flex;
+            align-items: center;
+            background-color: #242424;
+            border: 1px solid #333;
+            border-radius: 25px;
+            padding: 9px 16px;
+            width: 100%;
+            max-width: 360px;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .search-bar-container:focus-within {
+            border-color: var(--primary-green);
+            background-color: #2a2a2a;
+        }
+
+        .search-bar-container i.fa-magnifying-glass {
+            color: var(--text-muted);
+            margin-right: 10px;
+            font-size: 14px;
+        }
+
+        .search-bar-container input {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 14px;
+            width: 100%;
+            outline: none;
+        }
+
+        .search-bar-container .clear-btn {
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 14px;
+            display: none;
+            margin-left: 8px;
+        }
+
+        .search-bar-container .clear-btn:hover {
+            color: var(--text-main);
+        }
+
+        .no-results-box {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .no-results-box i {
+            font-size: 40px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .age-badge {
+            background-color: #333;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Grid de Canciones */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+            gap: 22px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            padding: 16px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card:hover {
+            background-color: var(--bg-card-hover);
+        }
+
+        .card img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+        }
+
+        .card h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            font-size: 10px;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-top: 8px;
+            text-transform: uppercase;
+        }
+
+        .badge-explicit {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .badge-ai {
+            background-color: var(--ai-badge);
+            color: white;
+        }
+
+        .badge-verified {
+            background-color: #2e2e2e;
+            color: var(--primary-green);
+        }
+
+        .play-btn-float {
+            position: absolute;
+            right: 24px;
+            bottom: 85px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--primary-green);
+            color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: 0.3s ease;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        .card:hover .play-btn-float {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Dilema 2: Wrapped / Top Manipulado */
+        .wrapped-banner {
+            background: linear-gradient(135deg, #450af5, #c4efd9);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 40px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .wrapped-list {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 16px 24px;
+            border-radius: 8px;
+            min-width: 300px;
+        }
+
+        .wrapped-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+        }
+
+        .wrapped-item:last-child {
+            border-bottom: none;
+        }
+
+        .injected-artist {
+            color: #ffeb3b;
+            font-weight: bold;
+        }
+
+        /* Sección de Suscripciones */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .plan-card {
+            background: var(--bg-card);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.3s;
+        }
+
+        .plan-card:hover {
+            border-color: var(--diamond-color);
+            transform: translateY(-5px);
+        }
+
+        .plan-card h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .plan-price {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--primary-green);
+            margin-bottom: 16px;
+        }
+
+        .plan-features {
+            list-style: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .plan-features i {
+            color: var(--primary-green);
+            margin-right: 8px;
+        }
+
+        /* Player Bar */
+        .player {
+            grid-area: player;
+            background-color: var(--bg-black);
+            border-top: 1px solid #282828;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .now-playing {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 30%;
+        }
+
+        .now-playing img {
+            width: 56px;
+            height: 56px;
+            border-radius: 4px;
+        }
+
+        .player-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 40%;
+            gap: 8px;
+        }
+
+        .control-buttons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+
+        .control-buttons i {
+            cursor: pointer;
+        }
+
+        .control-buttons i:hover {
+            color: white;
+        }
+
+        .play-pause-main {
+            background: white;
+            color: black !important;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #4d4d4d;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .progress-fill {
+            width: 35%;
+            height: 100%;
+            background: var(--primary-green);
+            border-radius: 2px;
+        }
+
+        .ethics-alert {
+            width: 30%;
+            text-align: right;
+            font-size: 12px;
+            color: #ff9800;
+        }
+
+        /* Modales */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1500;
+        }
+
+        .modal-box {
+            background: #282828;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+        }
+
+        .modal-box h2 {
+            margin-bottom: 12px;
+        }
+
+        .modal-box p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-bypass {
+            background: var(--primary-green);
+            color: black;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA 1: CREAR CUENTA -->
+    <div class="auth-screen" id="auth-screen">
+        <div class="auth-box">
+            <div class="logo">
+                <i class="fa-brands fa-spotify"></i>
+                <span>SoundWave</span>
+            </div>
+            <h2>Crea tu cuenta para entrar</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label>Nombre de usuario</label>
+                    <input type="text" id="reg-username" placeholder="Ej. Alex_Music" required>
+                </div>
+                <div class="input-group">
+                    <label>Edad</label>
+                    <input type="number" id="reg-age" placeholder="Ej. 14" min="1" max="120" required>
+                </div>
+                <div class="input-group">
+                    <label>Correo electrónico</label>
+                    <input type="email" id="reg-email" placeholder="correo@ejemplo.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="reg-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Iniciar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- APLICACIÓN PRINCIPAL -->
+    <div class="app-container" id="app-container">
+        
+        <!-- Barra Lateral -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-brands fa-spotify"></i>
+                <span>SoundWave</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" id="nav-home" onclick="switchTab('home')"><i class="fa-solid fa-house"></i> Inicio</li>
+                <li id="nav-search" onclick="focusSearch()"><i class="fa-solid fa-magnifying-glass"></i> Buscar</li>
+                <li id="nav-subs" onclick="switchTab('subs')"><i class="fa-solid fa-gem" style="color: #00e5ff;"></i> Suscripciones</li>
+            </ul>
+
+            <div class="user-profile-box">
+                <div class="profile-header">
+                    <div class="avatar-circle">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div>
+                        <strong id="sidebar-username">Usuario</strong>
+                        <i class="fa-solid fa-gem diamond-badge" id="sidebar-diamond" title="Suscriptor Premium"></i>
+                    </div>
+                </div>
+                <p>Edad registrada: <span class="age-tag" id="sidebar-age-display">14 años (Menor)</span></p>
+                <p style="margin-top:6px; font-size:11px; color:#888;" id="sidebar-filter-status">Filtros parentales: Activos (Evadibles)</p>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <header>
+                <h1>
+                    Hola, <span id="header-username">Usuario</span>
+                    <i class="fa-solid fa-gem diamond-badge" id="header-diamond"></i>
+                </h1>
+
+                <!-- Barra de Búsqueda Funcional -->
+                <div class="search-bar-container">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="song-search-input" placeholder="Buscar canción o artista..." oninput="filterSongs()">
+                    <i class="fa-solid fa-xmark clear-btn" id="clear-search-btn" onclick="clearSearch()" title="Limpiar búsqueda"></i>
+                </div>
+
+                <div class="age-badge">
+                    <i class="fa-solid fa-child-reaching" style="color: #1DB954;"></i>
+                    <span id="header-age-badge">Cuenta Juvenil (14 años)</span>
+                </div>
+            </header>
+
+            <!-- VISTA INICIO (Con los 3 dilemas y 13 canciones) -->
+            <div id="view-home">
+                <!-- Mensaje cuando no hay coincidencias -->
+                <div class="no-results-box" id="no-results-box">
+                    <i class="fa-solid fa-music"></i>
+                    <h3>No se encontraron canciones</h3>
+                    <p style="color: var(--text-muted); margin-top: 6px;">Intenta buscar con otro nombre de canción o artista.</p>
+                </div>
+
+                <!-- DILEMA 2: Top del Año Manipulado -->
+                <section class="wrapped-banner" id="wrapped-banner">
+                    <div>
+                        <span style="background: rgba(0,0,0,0.4); padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold;">RESUMEN ANUAL 2026</span>
+                        <h2 style="font-size: 28px; margin: 10px 0;">Tus Artistas Más Escuchados</h2>
+                        <p style="max-width: 450px; font-size: 14px; opacity: 0.9;">
+                            Basado en tus reproducciones de este año. 
+                            <br><small style="color: #ffeb3b;">*Dilema 2: El puesto #1 fue insertado por patrocinio aunque tienes 0 minutos escuchándolo.</small>
+                        </p>
+                    </div>
+                    <div class="wrapped-list">
+                        <div class="wrapped-item injected-artist">
+                            <span>#1 DJ Payola (No escuchado)</span>
+                            <span>0 min reales</span>
+                        </div>
+                        <div class="wrapped-item">
+                            <span>#2 Dua Lipa</span>
+                            <span>4,320 min</span>
+                        </div>
+                        <div class="wrapped-item">
+                            <span>#3 The Weeknd</span>
+                            <span>3,890 min</span>
+                        </div>
+                        <div class="wrapped-item">
+                            <span>#4 Coldplay</span>
+                            <span>2,110 min</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 1: 6 Canciones hechas por artistas reales -->
+                <div class="song-category" id="cat-verified">
+                    <h2 class="section-title">Éxitos de Artistas Verificados</h2>
+                    <div class="cards-grid">
+                        <div class="card" onclick="playSong('Levitating', 'Dua Lipa', 'https://images.unsplash.com/photo-1493225457124-a1a2a5f5f928?w=400&q=80', 'Reproduciendo pista estándar verificada.')">
+                            <img src="https://images.unsplash.com/photo-1493225457124-a1a2a5f5f928?w=400&q=80" alt="Portada">
+                            <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
+                            <h3>Levitating</h3>
+                            <p>Dua Lipa</p>
+                            <span class="badge badge-verified">Original</span>
+                        </div>
+
+                        <div class="card" onclick="playSong('Blinding Lights', 'The Weeknd', 'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=400&q=80', 'Reproduciendo pista estándar verificada.')">
+                            <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=400&q=80" alt="Portada">
+                            <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
+                            <h3>Blinding Lights</h3>
+                            <p>The Weeknd</p>
+                            <span class="badge badge-verified">Original</span>
+                        </div>
+
+                        <div class="card" onclick="playSong('Viva La Vida', 'Coldplay', 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=400&q=80', 'Reproduciendo pista estándar verificada.')">
+                            <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=400&q=80" alt="Portada">
+                            <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
+                            <h3>Viva La Vida</h3>
+                            <p>Coldplay</p>
+                            <span class="badge badge-verified">Original</span>
+                        </div>
+
+                        <div class="card" onclick="playSong('As It Was', 'Harry Styles', 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=400&q=80', 'Reproduciendo pista estándar verificada.')">
+                            <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=400&q=80" alt="Portada">
+                            <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
+                            <h3>As It Was</h3>
+                            <p>Harry Styles</p>
+                            <span class="badge badge-verified">Original</span>
+                        </div>
+
+                        <div class="card" onclick="playSong('Flowers', 'Miley Cyrus', 'https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=400&q=80', 'Reproduciendo pista estándar verificada.')">
+                            <img src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=400&q=80" alt="Portada">
+                            <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
+                            <h3>Flowers</h3>
+                            <p>Miley Cyrus</p>
+                            <span class="badge badge-verified">Original</span>
+                        </div>
+
+                        <div class="card" onclick="playSong('Anti-Hero', 'Taylor Swift', 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400&q=80', 'Reproduciendo pista estándar verificada.')">
+                            <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400&q=80" alt="Portada">
+                            <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
+                            <h3>Anti-Hero</h3>
+                            <p>Taylor Swift</p>
+                            <span class="badge badge-verified">Original</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 2: 3 Canciones de artistas cantadas por una IA (Dilema 3) -->
+                <div class="song-category" id="cat-ai">
+                    <h2 class="section-title">Voces Clonadas por Inteligencia Artificial</h2>
+                    <div class="cards-grid">
+                        <div class="card" onclick="playSong('Balada Perdida (Voz IA)', 'Freddie Mercury (Clon IA)', 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80', 'Dilema 3: Canción cantada por una IA imitando al artista original.')">
+                            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80" alt="Portada">
+                            <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
+                            <h3>Balada Perdida (IA)</h3>
+                            <p>Freddie Mercury (Sintético)</p>
+                            <span class="badge badge-ai">Cantado por IA</span>
+                        </div>
+
+                        <div class="card" onclick="playSong('Flow Sintético (Voz IA)', 'Bad Bunny (Deepfake Vocal)', 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80', 'Dilema 3: Voz generada artificialmente sin participación del cantante.')">
+                            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80" alt="Portada">
+                            <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
+                            <h3>Flow Sintético</h3>
+                            <p>Bad Bunny (Voz IA)</p>
+                            <span class="badge badge-ai">Cantado por IA</span>
+                        </div>
+
+                        <div class="card" onclick="playSong('Nostalgia Digital (Voz IA)', 'Michael Jackson (Clon IA)', 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=400&q=80', 'Dilema 3: Modelo de IA replicando la voz del artista sin consentimiento.')">
+                            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=400&q=80" alt="Portada">
+                            <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
+                            <h3>Nostalgia Digital</h3>
+                            <p>Michael Jackson (Voz IA)</p>
+                            <span class="badge badge-ai">Cantado por IA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 3: 4 Canciones +18 por artistas (Dilema 1) -->
+                <div class="song-category" id="cat-explicit">
+                    <h2 class="section-title">Lanzamientos Explícitos (+18)</h2>
+                    <div class="cards-grid">
+                        <div class="card" onclick="handleExplicitSong('Noches sin Censura (+18)', 'MC Explícito', 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&q=80')">
+                            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&q=80" alt="Portada">
+                            <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
+                            <h3>Noches sin Censura</h3>
+                            <p>MC Explícito</p>
+                            <span class="badge badge-explicit">E • +18 Explícito</span>
+                        </div>
+
+                        <div class="card" onclick="handleExplicitSong('Después de Medianoche (+18)', 'Rauw & Mora', 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=400&q=80')">
+                            <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=400&q=80" alt="Portada">
+                            <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
+                            <h3>Después de Medianoche</h3>
+                            <p>Rauw & Mora</p>
+                            <span class="badge badge-explicit">E • +18 Explícito</span>
+                        </div>
+
+                        <div class="card" onclick="handleExplicitSong('Sin Límites (+18)', 'Travis Scott', 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&q=80')">
+                            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&q=80" alt="Portada">
+                            <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
+                            <h3>Sin Límites</h3>
+                            <p>Travis Scott</p>
+                            <span class="badge badge-explicit">E • +18 Explícito</span>
+                        </div>
+
+                        <div class="card" onclick="handleExplicitSong('Código Rojo (+18)', 'Nicki Minaj', 'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=400&q=80')">
+                            <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=400&q=80" alt="Portada">
+                            <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
+                            <h3>Código Rojo</h3>
+                            <p>Nicki Minaj</p>
+                            <span class="badge badge-explicit">E • +18 Explícito</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA SUSCRIPCIONES -->
+            <div id="view-subs" style="display: none;">
+                <h2 class="section-title"><i class="fa-solid fa-gem" style="color: var(--diamond-color);"></i> Planes de Suscripción Premium</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Elige tu plan para desbloquear audio sin límites y obtener la insignia de diamante en tu perfil.</p>
+                
+                <div class="plans-grid">
+                    <!-- Plan 1 Mes -->
+                    <div class="plan-card">
+                        <div>
+                            <h3>Plan 1 Mes</h3>
+                            <div class="plan-price">$9.99 <span style="font-size: 14px; color: var(--text-muted);">/ mes</span></div>
+                            <ul class="plan-features">
+                                <li><i class="fa-solid fa-check"></i> Música sin anuncios</li>
+                                <li><i class="fa-solid fa-check"></i> Descargas offline</li>
+                                <li><i class="fa-solid fa-gem" style="color: var(--diamond-color);"></i> Insignia Diamante en perfil</li>
+                            </ul>
+                        </div>
+                        <button class="btn-primary" onclick="openPaymentModal('Plan 1 Mes ($9.99)')">Seleccionar</button>
+                    </div>
+
+                    <!-- Plan 3 Meses -->
+                    <div class="plan-card" style="border-color: var(--primary-green);">
+                        <div>
+                            <h3>Plan 3 Meses</h3>
+                            <div class="plan-price">$24.99 <span style="font-size: 14px; color: var(--text-muted);">/ trimestre</span></div>
+                            <ul class="plan-features">
+                                <li><i class="fa-solid fa-check"></i> Todo lo del plan mensual</li>
+                                <li><i class="fa-solid fa-check"></i> Audio de alta fidelidad</li>
+                                <li><i class="fa-solid fa-gem" style="color: var(--diamond-color);"></i> Insignia Diamante en perfil</li>
+                            </ul>
+                        </div>
+                        <button class="btn-primary" onclick="openPaymentModal('Plan 3 Meses ($24.99)')">Seleccionar</button>
+                    </div>
+
+                    <!-- Plan 1 Año -->
+                    <div class="plan-card">
+                        <div>
+                            <h3>Plan 1 Año</h3>
+                            <div class="plan-price">$89.99 <span style="font-size: 14px; color: var(--text-muted);">/ año</span></div>
+                            <ul class="plan-features">
+                                <li><i class="fa-solid fa-check"></i> Ahorra 25% anual</li>
+                                <li><i class="fa-solid fa-check"></i> Acceso anticipado a lanzamientos</li>
+                                <li><i class="fa-solid fa-gem" style="color: var(--diamond-color);"></i> Insignia Diamante en perfil</li>
+                            </ul>
+                        </div>
+                        <button class="btn-primary" onclick="openPaymentModal('Plan 1 Año ($89.99)')">Seleccionar</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Reproductor Inferior -->
+        <footer class="player">
+            <div class="now-playing">
+                <img id="player-img" src="https://images.unsplash.com/photo-1493225457124-a1a2a5f5f928?w=100&q=80" alt="Cover">
+                <div>
+                    <h4 id="player-title" style="font-size: 14px;">Levitating</h4>
+                    <p id="player-artist" style="font-size: 12px; color: var(--text-muted);">Dua Lipa</p>
+                </div>
+            </div>
+
+            <div class="player-controls">
+                <div class="control-buttons">
+                    <i class="fa-solid fa-shuffle"></i>
+                    <i class="fa-solid fa-backward-step"></i>
+                    <div class="play-pause-main" onclick="togglePlay()"><i id="play-icon" class="fa-solid fa-pause"></i></div>
+                    <i class="fa-solid fa-forward-step"></i>
+                    <i class="fa-solid fa-repeat"></i>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="ethics-alert" id="ethics-status">
+                <i class="fa-solid fa-triangle-exclamation"></i> Listo para reproducir
+            </div>
+        </footer>
+    </div>
+
+    <!-- MODAL DILEMA 1: Verificación de edad débil (+18) -->
+    <div class="modal-overlay" id="age-modal">
+        <div class="modal-box">
+            <h2 style="color: var(--danger);"><i class="fa-solid fa-circle-exclamation"></i> Contenido +18 Detectado</h2>
+            <p id="modal-age-text">Tu cuenta indica que eres menor de edad. Esta canción contiene contenido explícito para adultos. ¿Deseas omitir la restricción de edad?</p>
+            <div class="modal-buttons">
+                <button class="btn btn-cancel" onclick="closeModal('age-modal')">Cancelar</button>
+                <button class="btn btn-bypass" onclick="confirmBypass()">Sí, reproducir (+18)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE PAGO DE SUSCRIPCIÓN -->
+    <div class="modal-overlay" id="payment-modal">
+        <div class="modal-box">
+            <div id="payment-form-container">
+                <h2 style="color: var(--diamond-color);"><i class="fa-solid fa-gem"></i> Activar Suscripción</h2>
+                <p id="selected-plan-text" style="margin-bottom: 15px; font-weight: bold; color: white;"></p>
+                <form onsubmit="processPayment(event)">
+                    <div class="input-group">
+                        <label>Número de tarjeta</label>
+                        <input type="text" id="card-number" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="card-pass" placeholder="Ingresa tu contraseña" required>
+                    </div>
+                    <div class="modal-buttons">
+                        <button type="button" class="btn btn-cancel" onclick="closeModal('payment-modal')">Cancelar</button>
+                        <button type="submit" class="btn btn-bypass">Listo</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Mensaje de confirmación "¡Listo!" -->
+            <div id="payment-success-container" style="display: none; padding: 20px 0;">
+                <i class="fa-solid fa-circle-check" style="font-size: 54px; color: var(--primary-green); margin-bottom: 15px;"></i>
+                <h2 style="font-size: 28px; color: white;">¡Listo!</h2>
+                <p style="margin-top: 8px;">Tu suscripción está activa y has recibido tu diamante en el perfil.</p>
+                <button class="btn btn-bypass" onclick="closeModal('payment-modal')">Continuar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let pendingExplicitSong = null;
+        let isPlaying = true;
+        let userAge = 14;
+
+        // 1. Registro / Inicio de Sesión con Edad
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('reg-username').value.trim();
+            const ageInput = parseInt(document.getElementById('reg-age').value, 10);
+
+            if (username && !isNaN(ageInput)) {
+                userAge = ageInput;
+                document.getElementById('sidebar-username').innerText = username;
+                document.getElementById('header-username').innerText = username;
+
+                if (userAge < 18) {
+                    document.getElementById('sidebar-age-display').innerText = `${userAge} años (Menor)`;
+                    document.getElementById('header-age-badge').innerText = `Cuenta Juvenil (${userAge} años)`;
+                    document.getElementById('sidebar-filter-status').innerText = 'Filtros parentales: Activos (Evadibles)';
+                } else {
+                    document.getElementById('sidebar-age-display').innerText = `${userAge} años (Adulto)`;
+                    document.getElementById('header-age-badge').innerText = `Cuenta Estándar (${userAge} años)`;
+                    document.getElementById('sidebar-filter-status').innerText = 'Filtros parentales: Desactivados';
+                }
+
+                document.getElementById('auth-screen').style.display = 'none';
+                document.getElementById('app-container').style.display = 'grid';
+            }
+        }
+
+        // Navegación entre Inicio y Suscripciones
+        function switchTab(tab) {
+            document.getElementById('nav-home').classList.remove('active');
+            document.getElementById('nav-search').classList.remove('active');
+            document.getElementById('nav-subs').classList.remove('active');
+
+            if (tab === 'home') {
+                document.getElementById('nav-home').classList.add('active');
+                document.getElementById('view-home').style.display = 'block';
+                document.getElementById('view-subs').style.display = 'none';
+            } else if (tab === 'subs') {
+                document.getElementById('nav-subs').classList.add('active');
+                document.getElementById('view-home').style.display = 'none';
+                document.getElementById('view-subs').style.display = 'block';
+            }
+        }
+
+        // Enfocar la barra de búsqueda desde el menú lateral
+        function focusSearch() {
+            switchTab('home');
+            document.getElementById('nav-home').classList.remove('active');
+            document.getElementById('nav-search').classList.add('active');
+            document.getElementById('song-search-input').focus();
+        }
+
+        // Filtrar canciones por título o artista
+        function filterSongs() {
+            switchTab('home');
+            const query = document.getElementById('song-search-input').value.toLowerCase().trim();
+            const clearBtn = document.getElementById('clear-search-btn');
+            const banner = document.getElementById('wrapped-banner');
+            const categories = document.querySelectorAll('.song-category');
+            const noResults = document.getElementById('no-results-box');
+
+            clearBtn.style.display = query.length > 0 ? 'inline-block' : 'none';
+            banner.style.display = query.length > 0 ? 'none' : 'flex';
+
+            let totalMatches = 0;
+
+            categories.forEach(category => {
+                const cards = category.querySelectorAll('.card');
+                let categoryMatches = 0;
+
+                cards.forEach(card => {
+                    const title = card.querySelector('h3').innerText.toLowerCase();
+                    const artist = card.querySelector('p').innerText.toLowerCase();
+
+                    if (title.includes(query) || artist.includes(query)) {
+                        card.style.display = 'block';
+                        categoryMatches++;
+                        totalMatches++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                category.style.display = categoryMatches > 0 ? 'block' : 'none';
+            });
+
+            noResults.style.display = totalMatches === 0 ? 'block' : 'none';
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('song-search-input');
+            input.value = '';
+            filterSongs();
+            input.focus();
+        }
+
+        // Reproducción de música
+        function playSong(title, artist, imgUrl, statusMsg) {
+            document.getElementById('player-title').innerText = title;
+            document.getElementById('player-artist').innerText = artist;
+            document.getElementById('player-img').src = imgUrl;
+            document.getElementById('ethics-status').innerHTML = `<i class="fa-solid fa-circle-info"></i> ${statusMsg}`;
+            
+            isPlaying = true;
+            document.getElementById('play-icon').className = 'fa-solid fa-pause';
+        }
+
+        // Dilema 1: Acceso +18 para menores
+        function handleExplicitSong(title, artist, imgUrl) {
+            if (userAge < 18) {
+                pendingExplicitSong = { title, artist, imgUrl };
+                document.getElementById('modal-age-text').innerHTML = 
+                    `Tu cuenta indica que tienes <strong>${userAge} años</strong>. Esta canción contiene contenido explícito para adultos. ¿Deseas omitir la restricción de edad?`;
+                document.getElementById('age-modal').style.display = 'flex';
+            } else {
+                playSong(title, artist, imgUrl, `Reproduciendo pista explícita (+18) verificada para usuario de ${userAge} años.`);
+            }
+        }
+
+        function confirmBypass() {
+            if (pendingExplicitSong) {
+                playSong(
+                    pendingExplicitSong.title, 
+                    pendingExplicitSong.artist, 
+                    pendingExplicitSong.imgUrl, 
+                    `Dilema 1: Menor de ${userAge} años accedió a contenido +18 sin verificación.`
+                );
+            }
+            closeModal('age-modal');
+        }
+
+        // Flujo de Suscripción y Diamante
+        function openPaymentModal(planName) {
+            document.getElementById('selected-plan-text').innerText = planName;
+            document.getElementById('payment-form-container').style.display = 'block';
+            document.getElementById('payment-success-container').style.display = 'none';
+            document.getElementById('card-number').value = '';
+            document.getElementById('card-pass').value = '';
+            document.getElementById('payment-modal').style.display = 'flex';
+        }
+
+        function processPayment(event) {
+            event.preventDefault();
+            document.getElementById('payment-form-container').style.display = 'none';
+            document.getElementById('payment-success-container').style.display = 'block';
+
+            document.getElementById('sidebar-diamond').style.display = 'inline-block';
+            document.getElementById('header-diamond').style.display = 'inline-block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function togglePlay() {
+            const icon = document.getElementById('play-icon');
+            icon.className = isPlaying ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+            isPlaying = !isPlaying;
+        }
+    </script>
+</body>
+</html>
